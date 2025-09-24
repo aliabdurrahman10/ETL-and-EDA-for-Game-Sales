@@ -1,0 +1,50 @@
+1. Jelaskan apa yang dimaksud dengan NoSQL menggunakan pemahaman yang kalian ketahui !
+
+2. Jelaskan kapan harus menggunakan NoSQL dan Relational Database Management System !
+
+3. Sebutkan contoh 2 tools/platform NoSQL selain ElasticSearch beserta keunggulan tools/platform tersebut !
+
+4. Jelaskan apa yang Anda ketahui dari Airflow menggunakan pemahaman dan bahasa Anda sendiri !
+
+5. Jelaskan apa yang Anda ketahui dari Great Expectations menggunakan pemahaman dan bahasa Anda sendiri !
+
+6. Jelaskan apa yang Anda ketahui dari Batch Processing menggunakan pemahaman dan bahasa Anda sendiri (Definisi, Contoh Kasus Penggunaan, Tools, dll) !
+
+Jawab:
+
+1. NoSQL itu apa?
+NoSQL itu payung buat database non-relasional: model dokumen (mirip JSON), key–value, wide‑column, dan graf. Kelebihannya: skema fleksibel (nggak kaku seperti tabel relasional), gampang scale‑out ke banyak mesin, cocok buat beban tulis/baca besar, dan sering memilih ketersediaan tinggi walau konsistensi dibuat eventual (tergantung kebutuhan).
+Referensi:
+- Gilbert & Lynch, CAP theorem (ACM SIGACT News): https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf
+
+2. Kapan pakai NoSQL vs RDBMS?
+Pakai NoSQL kalau bentuk data sering berubah, trafik tinggi, dan butuh skala horizontal yang murah. Cocok untuk feed medsos, log/telemetri IoT, session store—konsistensi bisa “akhirnya sinkron” (eventual). Pakai RDBMS kalau butuh ACID kuat, transaksi lintas tabel, join kompleks, dan integritas referensial—contoh: sistem finansial, akuntansi, billing.
+Referensi:
+- Gessert et al., keputusan memilih NoSQL berdasarkan kebutuhan: https://link.springer.com/content/pdf/10.1007/s00450-016-0334-3.pdf
+- Gilbert & Lynch, dasar trade‑off CAP di sistem terdistribusi: https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf
+
+3. Contoh NoSQL (selain Elasticsearch) + keunggulan singkat
+• MongoDB (document store): skema luwes (dokumen BSON), indeks & query kaya (termasuk geo), ada sharding otomatis. Enak buat aplikasi yang iterasinya cepat.
+• Apache Cassandra (wide‑column): arsitektur tanpa single point of failure, tunable consistency, dan skalanya nyaris linear saat nambah node. Pas untuk beban tulis besar lintas data center.
+Referensi:
+- “A Review on Various Aspects of MongoDB Databases” (IJERT): https://www.ijert.org/research/a-review-on-various-aspects-of-mongodb-databases-IJERTV8IS050031.pdf
+- Lakshman & Malik, “Cassandra—A Decentralized Structured Storage System” (LADIS/OSR): https://www.cs.cornell.edu/projects/ladis2009/papers/lakshman-ladis2009.pdf
+
+4. Airflow itu apa?
+Airflow itu orkestrator pipeline data berbasis DAG. Kita nulis alur kerja sebagai kode (task → urutan → jadwal), lalu scheduler yang jalanin, lengkap dengan retry, logging, dan UI monitoring. Dipakai luas buat ETL/ELT, ML pipeline, dan rutin laporan—intinya “workflows as code” yang rapi dan bisa diaudit.
+Referensi:
+- “Workflow Orchestration with Apache Airflow” (Apress chapter): https://link.springer.com/content/pdf/10.1007/978-1-4842-7452-1_8.pdf
+- “Efficient ETL Processes: A Comparative Study of Apache Airflow …” (JETIR): https://www.jetir.org/papers/JETIR2208624.pdf
+
+5. Great Expectations (GE) itu apa?
+GE adalah framework cek kualitas data. Kita tulis aturan (ekspektasi)—misal kolom A unik, B ≥ 0, skema harus X—lalu GE memvalidasi batch data dan bikin laporan (Data Docs). Praktis jadi “quality gate” sebelum data masuk warehouse/ES. Secara konsep, sejalan dengan riset/alat seperti Deequ (Spark) untuk validasi skala besar.
+Referensi:
+- “Data Quality Framework—Using Great Expectations for ETL Pipelines” (JETA): https://espjeta.org/Volume5-Issue1/JETA-V5I1P113.pdf
+- “Deequ: Data Quality Validation for Machine Learning Pipelines” (NeurIPS ML Systems): https://learningsys.org/nips18/assets/papers/5CameraReadySubmissiondeequ.pdf
+
+6. Batch Processing itu apa? (definisi, contoh, tools)
+Definisi singkat: proses data “sekalian banyak” pada waktu tertentu (mis. tiap malam), bukan real‑time per event. Contoh: rekap penjualan harian, backfill data lama, hitung ulang metrik mingguan. Tools klasik: MapReduce (fondasi batch skala besar). Modern: Apache Spark (RDD) buat komputasi in‑memory yang lebih lincah untuk iterasi/agregasi.
+Referensi:
+- Dean & Ghemawat, “MapReduce” (OSDI/CACM): https://research.google.com/archive/mapreduce-osdi04.pdf
+- Zaharia et al., “Resilient Distributed Datasets (RDD)” (USENIX NSDI): https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf
+
